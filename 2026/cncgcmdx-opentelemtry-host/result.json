@@ -1,0 +1,205 @@
+{
+  "experiment": "fluent-bit-host-cpu-contention",
+  "ok": true,
+  "time": "2026-11-17T23:33:57Z",
+  "environment": {
+    "kernel": "6.8.0-147-generic",
+    "ubuntu": "24.04.5 LTS",
+    "arch": "x86_64",
+    "go": "1.26.10",
+    "lima": "2.1.4",
+    "qemu": "11.1.2",
+    "collector": "0.164.0",
+    "profiler": "0.164.0"
+  },
+  "configuration": {
+    "cpu_max": "80000 100000",
+    "request_hz": 100,
+    "warmup_s": 10,
+    "measure_s": 30,
+    "profile_hz": 49,
+    "server_cpu": 1,
+    "loadgen_cpu": 2
+  },
+  "input": {
+    "seed": 20261115,
+    "rate_hz": 20,
+    "records": 800,
+    "bytes": 40690,
+    "sha256": "0944e83ead1871598f853c024e3a1e77faa71cd12e65328ebe9f906eed33caef"
+  },
+  "checkout_api": {
+    "pid": 30081,
+    "start_ticks": 48895
+  },
+  "baseline": {
+    "fluent_bit": {
+      "version": "4.0.10",
+      "pid": 30384,
+      "start_ticks": 50246,
+      "sha256": "187e01d67c53db6dcf1f5743e1b3c06269601ca98d6aa9a690201e47d4823f3d"
+    },
+    "config_sha256": "f9741a8bbcbe546b5334cc34d77f87a10e2401804c40c89fd5d39faba14da67e",
+    "window": [
+      "2026-11-17T23:34:26.573383919Z",
+      "2026-11-17T23:34:56.56487184Z"
+    ],
+    "http": {
+      "requests": 3000,
+      "spans": 3000,
+      "errors": 0,
+      "offered": 3000,
+      "started": 3000,
+      "drops": 0,
+      "p95_ms": 1.448
+    },
+    "agent_cpu": {
+      "seconds": 0.3,
+      "cores": 0.010002838164956144,
+      "points": 240
+    },
+    "application_cpu": {
+      "seconds": 1.93,
+      "cores": 0.0643515921945512,
+      "points": 240
+    },
+    "cgroup": {
+      "usage_usec": 2250791,
+      "user_usec": 1621222,
+      "system_usec": 629568,
+      "nr_periods": 304,
+      "nr_throttled": 0,
+      "throttled_usec": 0
+    },
+    "pipeline": {
+      "tail_records": 800,
+      "emitter_records": 0,
+      "output_records": 800
+    },
+    "profile": {
+      "samples": 15,
+      "symbolized_samples": 15,
+      "symbolized_percent": 100,
+      "kernel_samples": 11,
+      "userspace_samples": 15,
+      "hotpath": "pack_json_to_msgpack",
+      "hotpath_samples": 2
+    }
+  },
+  "fault": {
+    "fluent_bit": {
+      "version": "4.0.10",
+      "pid": 30995,
+      "start_ticks": 54834,
+      "sha256": "187e01d67c53db6dcf1f5743e1b3c06269601ca98d6aa9a690201e47d4823f3d"
+    },
+    "config_sha256": "bedb48232393659bb5595a72d9dadb21dbbed5be02164b34bc20c344a1b61098",
+    "window": [
+      "2026-11-17T23:35:12.406768494Z",
+      "2026-11-17T23:35:42.400597125Z"
+    ],
+    "http": {
+      "requests": 3000,
+      "spans": 3000,
+      "errors": 0,
+      "offered": 3000,
+      "started": 3000,
+      "drops": 0,
+      "p95_ms": 16.641
+    },
+    "agent_cpu": {
+      "seconds": 22.48,
+      "cores": 0.7494875121332756,
+      "points": 240
+    },
+    "application_cpu": {
+      "seconds": 1.52,
+      "cores": 0.05067709156773038,
+      "points": 240
+    },
+    "cgroup": {
+      "usage_usec": 24406561,
+      "user_usec": 6801619,
+      "system_usec": 17604942,
+      "nr_periods": 305,
+      "nr_throttled": 305,
+      "throttled_usec": 6089388
+    },
+    "pipeline": {
+      "tail_records": 800,
+      "emitter_records": 0,
+      "output_records": 800
+    },
+    "profile": {
+      "samples": 1113,
+      "symbolized_samples": 1113,
+      "symbolized_percent": 100,
+      "kernel_samples": 823,
+      "userspace_samples": 1113,
+      "hotpath": "input_thread",
+      "hotpath_samples": 93
+    }
+  },
+  "recovery": {
+    "fluent_bit": {
+      "version": "4.0.11",
+      "pid": 31601,
+      "start_ticks": 59434,
+      "sha256": "2c52d004b40e6e19b536c4444ba701e596d15d1ab1b28c8f8ac83a6e0519d89b"
+    },
+    "config_sha256": "bedb48232393659bb5595a72d9dadb21dbbed5be02164b34bc20c344a1b61098",
+    "window": [
+      "2026-11-17T23:35:58.436373536Z",
+      "2026-11-17T23:36:28.427734968Z"
+    ],
+    "http": {
+      "requests": 3000,
+      "spans": 3000,
+      "errors": 0,
+      "offered": 3000,
+      "started": 3000,
+      "drops": 0,
+      "p95_ms": 1.3
+    },
+    "agent_cpu": {
+      "seconds": 0.22000000000000003,
+      "cores": 0.007335445591518421,
+      "points": 240
+    },
+    "application_cpu": {
+      "seconds": 1.85,
+      "cores": 0.06168442883776854,
+      "points": 240
+    },
+    "cgroup": {
+      "usage_usec": 2071105,
+      "user_usec": 1365567,
+      "system_usec": 705537,
+      "nr_periods": 304,
+      "nr_throttled": 0,
+      "throttled_usec": 0
+    },
+    "pipeline": {
+      "tail_records": 800,
+      "emitter_records": 0,
+      "output_records": 800
+    },
+    "profile": {
+      "samples": 10,
+      "symbolized_samples": 10,
+      "symbolized_percent": 100,
+      "kernel_samples": 4,
+      "userspace_samples": 10,
+      "hotpath": "cb_rewrite_tag_filter",
+      "hotpath_samples": 1
+    }
+  },
+  "diagnosis": {
+    "process": "fluent-bit",
+    "pid": 30995,
+    "start_ticks": 54834,
+    "hotpath": "input_thread",
+    "samples": 1113,
+    "symbolized_percent": 100
+  }
+}
