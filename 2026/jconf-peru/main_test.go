@@ -1088,7 +1088,7 @@ func frequencyTrailsParameters() reportVisualization {
 		RightLabel:                 "jvm.version",
 		SampleSource:               "OTLP container.memory.working_set; freshness measured from Kubelet or explicit cAdvisor source timestamps",
 		DecorativeColorPolicy:      "warm palette is decorative and encodes no compatibility or OOM result",
-		Artifacts:                  []string{"frequency-cost.svg"},
+		Artifacts:                  []string{"frequency-trails.svg"},
 	}
 }
 
@@ -7011,13 +7011,13 @@ func writeResults(report experimentReport) error {
 func writeFrequencyTrails(results []fixtureResult, run reportRun) error {
 	encoded, err := renderFrequencyTrails(results)
 	if err != nil {
-		return fmt.Errorf("render frequency-cost.svg: %w", err)
+		return fmt.Errorf("render frequency-trails.svg: %w", err)
 	}
 	metadata := "<!-- JCCF run_id=" + run.ID + " source_digest=" + run.SourceDigest +
 		" collector_config_digest=" + run.CollectorConfigDigest + " -->\n</svg>"
 	encoded = bytes.Replace(encoded, []byte("</svg>"), []byte(metadata), 1)
-	if err := os.WriteFile("frequency-cost.svg", encoded, 0644); err != nil {
-		return fmt.Errorf("write frequency-cost.svg: %w", err)
+	if err := os.WriteFile("frequency-trails.svg", encoded, 0644); err != nil {
+		return fmt.Errorf("write frequency-trails.svg: %w", err)
 	}
 	return nil
 }
@@ -7184,8 +7184,8 @@ func TestMemoryCostTrailRunMetadata(t *testing.T) {
 		t.Fatal(err)
 	}
 	artifacts := frequencyTrailsParameters().Artifacts
-	if !reflect.DeepEqual(artifacts, []string{"frequency-cost.svg"}) {
-		t.Fatalf("final SVG artifacts = %v; want only frequency-cost.svg", artifacts)
+	if !reflect.DeepEqual(artifacts, []string{"frequency-trails.svg"}) {
+		t.Fatalf("final SVG artifacts = %v; want only frequency-trails.svg", artifacts)
 	}
 	for _, name := range artifacts {
 		encoded, err := os.ReadFile(name)
@@ -7205,8 +7205,8 @@ func TestMemoryCostTrailRunMetadata(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(entries) != 1 || entries[0].Name() != "frequency-cost.svg" {
-		t.Fatalf("generated files = %v; want only frequency-cost.svg", entries)
+	if len(entries) != 1 || entries[0].Name() != "frequency-trails.svg" {
+		t.Fatalf("generated files = %v; want only frequency-trails.svg", entries)
 	}
 }
 

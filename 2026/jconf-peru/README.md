@@ -60,7 +60,7 @@ appears as `null`.
 In the recorded run, the seven pinned builds from Java 8 through 14 were
 `OOMKilled`. The Java 15 and 16 builds completed.
 
-[frequency-cost.svg](frequency-cost.svg) plots the working set as a percentage
+[frequency-trails.svg](frequency-trails.svg) plots the working set as a percentage
 of the container limit. It weights the sample distribution by memory use and
 scales each curve to its own peak. The plot uses samples from the allocation
 phase. See [Brendan Gregg's Frequency Trails](https://www.brendangregg.com/FrequencyTrails/modes.html).

@@ -764,7 +764,7 @@ all:
 	  'set -eu; pin_dir=$$(mktemp -d /sys/fs/bpf/jccf-validationXXXXXX); trap '\''rm -rf "$$pin_dir"'\'' EXIT; bpftool prog loadall /mnt/jccf/fingerprint.o "$$pin_dir"; test -n "$$(find "$$pin_dir" -type f -print -quit)"'
 
 	echo "JCCF: handing the prepared environments to the Go E2E"
-	rm -f -- results.json frequency-cost.svg
+	rm -f -- results.json frequency-trails.svg
 	if [ "$(JCCF_LAB)" = 1 ]; then
 	  go test -run '^TestLab$$' -count=1 -timeout=45m -v . \
 	    -args -lab -state-dir="$(STATE_DIR)" -otlp-port=$(OTLP_PORT)
